@@ -3,7 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
-import { tempDir } from '@nera-static/test-utils'
+import { contrast, loadYaml, parseYaml, tempDir } from '@nera-static/test-utils'
+import { BUSINESS_SEAMS, PUBLIC_CLASSES, SEAMS, T_KEYS } from './contract.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'))
@@ -96,5 +97,61 @@ describe('Package', () => {
         execFileSync('npm', ['pkg', 'fix'], { cwd: tmp, stdio: 'ignore' })
         const after = fs.readFileSync(path.join(tmp, 'package.json'), 'utf-8')
         expect(JSON.parse(after)).toEqual(JSON.parse(before))
+    })
+})
+
+describe('README and CHANGELOG', () => {
+    const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf-8')
+    const changelog = fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf-8')
+    const defaults = loadYaml(path.join(ROOT, 'config', 'theme.yaml'))
+    const section = (heading) => readme.split(/^## /m).find((part) => part.startsWith(`${heading}\n`))
+
+    it('shows config/theme.yaml exactly, so the documented defaults are the shipped ones', () => {
+        const block = section('Configuration: `config/theme.yaml`').match(/```yaml\n(label:[\s\S]*?)```/)[1]
+        expect(parseYaml(block)).toEqual(defaults)
+    })
+
+    it('records the contrast of every default pair as the tokens compute it', () => {
+        // Short hex (`#fff`) expanded, as contrast() reads `#rrggbb` only.
+        const long = (hex) => hex.replace(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i, '#$1$1$2$2$3$3')
+        const color = defaults.tokens.color
+        const line = section('Accessibility and privacy').split('\n').find((text) => text.includes('at least 4.5:1'))
+        const pairs = [
+            ['text', 'bg'], ['text', 'surface'], ['muted', 'bg'], ['muted', 'surface'], ['accent', 'bg'],
+            ['accent', 'surface'], ['accent_text', 'accent'], ['focus', 'bg'], ['bg', 'text'],
+        ]
+        for (const [fg, bg] of pairs) {
+            expect(line, `${fg} on ${bg}`).toContain(contrast(long(color[fg]), long(color[bg])).toFixed(2))
+        }
+    })
+
+    it('names every seam, t() key and public class of the contract, and no phone link', () => {
+        for (const seam of [...SEAMS, ...BUSINESS_SEAMS]) expect(readme, seam).toContain(`\`${seam}\``)
+        for (const key of T_KEYS) expect(section('Translations'), key).toContain(`\`${key}\``)
+        for (const name of PUBLIC_CLASSES) expect(readme, name).toContain(`\`${name}\``)
+        expect(readme).not.toContain('site-header__phone')
+    })
+
+    it('says the team portraits are samples to replace and keeps the photographs out of MIT', () => {
+        expect(section('What your site must do')).toContain('**The three team portraits are samples to replace.**')
+        expect(section('License')).toContain('Unsplash License')
+    })
+
+    it('links nothing that 404s on npm or GitHub: no ROADMAP, no plans/, every relative link a file in the repo', () => {
+        expect(readme).not.toMatch(/ROADMAP|plans\//)
+        // Links outside code: the examples in fences and backticks are not links.
+        const prose = readme.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '')
+        const relative = [...prose.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)]
+            .map((m) => m[1])
+            .filter((href) => !/^[a-z]+:/i.test(href))
+        expect(relative).toContain('CHANGELOG.md')
+        for (const href of relative) expect(fs.existsSync(path.join(ROOT, href)), href).toBe(true)
+    })
+
+    it('has a dated 1.0.0 entry in Keep a Changelog form that names every t() key', () => {
+        expect(changelog).toMatch(/^## \[1\.0\.0\] - \d{4}-\d{2}-\d{2}$/m)
+        const entry = changelog.split(/^## /m).find((part) => part.startsWith('[1.0.0]'))
+        for (const bullet of entry.split('\n').filter((text) => /^\s*[-*] /.test(text))) expect(bullet).toMatch(/^- {3}\S/)
+        for (const key of T_KEYS) expect(entry, key).toContain(`\`${key}\``)
     })
 })

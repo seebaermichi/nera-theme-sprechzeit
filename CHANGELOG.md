@@ -1,12 +1,14 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to `@nera-static/theme-sprechzeit` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
 ## [1.0.0] - 2026-12-07
 
 ### Added
 
--   First release of `@nera-static/theme-sprechzeit`.
+-   The "Sprechzeit" business theme for practices and consultancies, a quiet waiting room: a near-white page, a sage-grey surface for bands, a petrol accent, 1.25rem corners and pill buttons; a light serif headline beside a tall picture, facts and the visit block in rounded bands, cards as an index, child pages as portraits three across, the footer on the surface. `views/`, `assets/css/theme.css`, `config/theme.yaml` and two self-hosted webfonts, presentation only — no JavaScript, no third-party request.
+-   The whole contract of `@nera-static/theme-business` 3.0.0, its views file for file, so a site switches between the two by changing `theme:` alone: the page types `pages/home.pug`, `default.pug`, `contact.pug`, `list.pug` and `gallery.pug`; the shell `layouts/layout.pug` with the blocks `head`, `header`, `main`, `footer` and `scripts`; the partials `head.pug`, `tokens.pug`, `helpers.pug`, `header.pug`, `lang-switch.pug`, `footer.pug`, `scripts.pug`, `page-header.pug`, `cards.pug`, `address.pug`, `opening-hours.pug` and `facts.pug`; the seams `head-extra.pug`, `nav-main.pug`, `footer-extra.pug`, `scripts-extra.pug`, `hero-media.pug`, `card-media.pug`, `contact-form.pug` and `stack-group.pug`; `facts` frontmatter, the visit block on the home page, `app.business` and styles for `@nera-static/plugin-one-page` sections.
+-   Tokens: the sixteen of the Nera themes, with Sprechzeit's defaults; keys `label`, `tokens`, `extra_css`, `footer_links`, `footer.show_hours`.
+-   `t()` keys: `Skip to content`, `Main navigation`, `Language`, `Legal`, `Opening hours`, `Closed`, `Contact details`, `Phone`, `Email`.
+-   Fonts: Newsreader (variable in weight and optical size, upright and italic, Latin) from `@fontsource-variable/newsreader` 5.3.0 for headings, and Figtree (variable in weight, Latin) from `@fontsource-variable/figtree` 5.3.0 for text, both under the SIL Open Font License 1.1, in `assets/fonts/sprechzeit/` with their licence texts.
+-   Optional peers, styled when present: `@nera-static/plugin-contact-form` `^2.0.0`, `plugin-images` `^1.0.2`, `plugin-navigation` `^3.1.0`, `plugin-social-media-links` `^3.0.0`.
