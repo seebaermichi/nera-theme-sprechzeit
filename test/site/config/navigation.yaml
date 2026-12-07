@@ -1,0 +1,24 @@
+# Default class names (nav, nav__link, …) kept: the theme styles them (§S3.5).
+elements:
+    main_en:
+        - href: /index.html
+          name: Home
+        - href: /first-visit.html
+          name: First visit
+        - href: /team/index.html
+          name: Team
+        - href: /practice.html
+          name: Practice
+        - href: /contact.html
+          name: Contact
+    main_de:
+        - href: /de/index.html
+          name: Start
+        - href: /de/erster-termin.html
+          name: Erster Termin
+        - href: /de/team/index.html
+          name: Team
+        - href: /de/praxis.html
+          name: Praxis
+        - href: /de/kontakt.html
+          name: Kontakt
