@@ -1,9 +1,27 @@
-# @nera-static/theme-sprechzeit: every key the theme reads, with its default. A site overrides
-# any of them in its own config/theme.yaml; the rest keep these values.
+# nera-theme-sprechzeit/config/theme.yaml — defaults (look "Sprechzeit", §S20). A site overrides
+# any key in its own config/theme.yaml; the rest keep these values.
+label: Sprechzeit
 tokens:
     color:
-        bg: '#fff'
-        text: '#1b1b1f'
-        accent: '#0b57d0'
+        bg: '#fafaf8'
+        surface: '#e3ebe8'
+        text: '#1e2b33'
+        muted: '#55646c'
+        accent: '#255a6b'
+        accent_text: '#fff'
+        border: '#cfd8d5'
+        focus: '#9a3d12'
     font:
-        body: 'system-ui, sans-serif'
+        body: "'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+        heading: "'Newsreader Variable', 'Iowan Old Style', Palatino, Georgia, serif"
+        mono: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+    size:
+        base: '1.0625rem'
+        measure: '38rem'
+        width: '70rem'
+        radius: '1.25rem'
+        space: '1.5rem'
+extra_css: []
+footer_links: []
+footer:
+    show_hours: true

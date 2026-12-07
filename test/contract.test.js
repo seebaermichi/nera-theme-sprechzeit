@@ -15,7 +15,11 @@ contractSuite({
     helpers: ['pageLang', 'homeHref'],
     globals: ['neraTheme'],
     keys: ['tokens'],
-    tokens: { color: ['bg', 'text', 'accent'], font: ['body'] },
+    tokens: {
+        color: ['bg', 'surface', 'text', 'muted', 'accent', 'accent_text', 'border', 'focus'],
+        font: ['body', 'heading', 'mono'],
+        size: ['base', 'measure', 'width', 'radius', 'space'],
+    },
     tKeys: ['Skip to content', 'Main navigation'],
     classes: [
         'skip-link', 'site-header', 'site-header__inner', 'site-header__brand', 'site-header__nav',
