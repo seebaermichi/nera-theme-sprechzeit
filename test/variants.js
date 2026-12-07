@@ -1,6 +1,9 @@
-// The fixture variants the global setup builds, and the token values the
-// overrides variant sets, which the tests read back.
+// The fixture variants the global setup builds once per run, and the values
+// the tests read back from them.
+import path from 'node:path'
 import { writeFiles } from '@nera-static/test-utils'
+
+export const ROOT = path.resolve(import.meta.dirname, '..')
 
 export const OVERRIDE = { token: 'color.accent', value: '#006400' }
 
@@ -8,7 +11,9 @@ export const OVERRIDE = { token: 'color.accent', value: '#006400' }
 export const INJECTED = { token: 'color.injected', value: 'red}body{display:none' }
 
 export const VARIANTS = {
+    // The fixture as committed.
     default: null,
+    // Tokens: a changed accent and a site token with `}`.
     overrides: (site) => writeFiles(site, {
         'config/theme.yaml': [
             'tokens:',
