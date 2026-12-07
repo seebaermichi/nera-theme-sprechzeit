@@ -55,4 +55,29 @@ describe('Colours in theme.css', () => {
     it('fades no text with opacity, which would leave the computed pairs', () => {
         expect(css).not.toMatch(/(^|[\s;{])opacity\s*:/)
     })
+
+    // WCAG 1.4.11: a form field's boundary reaches 3:1 against the field's
+    // own background. Both are read from the `.contact-form__input` rule,
+    // an alias resolved to the default its `--theme-*` token falls back to,
+    // so a field drawn in the paler `border` token (1.45:1 on #fff), directly
+    // or through `--sprechzeit-hairline`, fails.
+    it('draws the contact form fields with a border of at least 3:1 against their background', () => {
+        const rule = /(^|[{}])\s*\.contact-form__input\s*\{([^}]*)\}/.exec(css)?.[2] ?? ''
+        const declared = (property) => new RegExp(`(?:^|[\\s;{])${property}:\\s*([^;]+);`).exec(rule)?.[1].trim()
+        const resolve = (value) => {
+            const alias = /^var\((--sprechzeit-[a-z-]+)\)$/.exec(value)?.[1]
+            if (!alias) return long(value)
+            const fallback = new RegExp(`${alias}:\\s*var\\(--theme-[a-z-]+,\\s*(#[0-9a-f]{3,6})\\)`, 'i').exec(css)?.[1]
+            return long(fallback ?? '')
+        }
+        // `var(--sprechzeit-hairline)` is the shorthand `1px solid var(--sprechzeit-border)`.
+        const shorthand = (value = '') => value === 'var(--sprechzeit-hairline)'
+            ? /--sprechzeit-hairline:\s*([^;]+);/.exec(css)?.[1].trim() ?? ''
+            : value
+        const border = resolve(/^1px solid (\S+)$/.exec(shorthand(declared('border')))?.[1] ?? '')
+        const background = resolve(declared('background') ?? '')
+        expect(border).toMatch(/^#[0-9a-f]{6}$/i)
+        expect(background).toMatch(/^#[0-9a-f]{6}$/i)
+        expect(contrast(border, background)).toBeGreaterThanOrEqual(3)
+    })
 })

@@ -123,6 +123,8 @@ describe('README and CHANGELOG', () => {
         for (const [fg, bg] of pairs) {
             expect(line, `${fg} on ${bg}`).toContain(contrast(long(color[fg]), long(color[bg])).toFixed(2))
         }
+        // The contact fields' border, `muted` on the fields' #fff (contrast.test.js reads both from theme.css).
+        expect(line, 'muted field border on #fff').toContain(`${contrast(long(color.muted), '#ffffff').toFixed(2)}:1 on their white background`)
     })
 
     it('names every seam, t() key and public class of the contract, and no phone link', () => {

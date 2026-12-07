@@ -722,10 +722,11 @@ samp {
     font-weight: 600;
 }
 
+/* The field border is `muted`, not the hairline's `border`: a control's boundary needs 3:1 against #fff (WCAG 1.4.11). */
 .contact-form__input {
     width: 100%;
     padding: 0.7rem 0.8rem;
-    border: var(--sprechzeit-hairline);
+    border: 1px solid var(--sprechzeit-muted);
     border-radius: 0.6rem;
     background: #fff;
     color: inherit;

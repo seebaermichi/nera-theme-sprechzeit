@@ -217,7 +217,7 @@ tokens:
         bg: '#fafaf8'          # near-white page background
         surface: '#e3ebe8'     # sage grey: the facts and visit bands, the hero's offset block, the contact aside, the footer
         text: '#1e2b33'        # body text and headings
-        muted: '#55646c'       # leads, fact labels, card text, the stack group's text
+        muted: '#55646c'       # leads, fact labels, card text, the stack group's text, the contact fields' border
         accent: '#255a6b'      # petrol: links, buttons, the step rings, the thin rules
         accent_text: '#fff'    # text on accent (buttons)
         border: '#cfd8d5'      # the hairlines between cards, table rows and one-page sections
@@ -400,7 +400,7 @@ The theme guarantees its own markup. Your content and the plugin output are your
 
 - Skip link first, one `<main id="main">`, one `<h1>`, no skipped heading level, every theme `<nav>` labelled, `<html lang>` always set, a zoomable viewport, no `target="_blank"`.
 - `:focus-visible` gets a 3px outline in the `focus` colour. No animation, no smooth scrolling; the few transitions run only for visitors without a reduced-motion preference.
-- The default colour pairs reach at least 4.5:1: `text` on `bg` 13.87 and on `surface` 11.95, `muted` 5.87 and 5.05, `accent` 7.30 and 6.29, `accent_text` on `accent` 7.63, `focus` on `bg` 6.59; the skip link prints `bg` on `text`, 13.87. Every text colour in `theme.css` is one of these tokens; none is faded with `opacity`.
+- The default colour pairs reach at least 4.5:1: `text` on `bg` 13.87 and on `surface` 11.95, `muted` 5.87 and 5.05, `accent` 7.30 and 6.29, `accent_text` on `accent` 7.63, `focus` on `bg` 6.59; the skip link prints `bg` on `text`, 13.87. The contact form's fields draw their border in `muted`, 6.13:1 on their white background, where WCAG asks 3:1 of a control's boundary; the paler `border` token stays for hairlines. Every text colour in `theme.css` is one of these tokens; none is faded with `opacity`.
 - No JavaScript, no cookies or device storage, no request to another host: the fonts come from your own site. Narrow screens are handled by CSS alone: the header navigation scrolls sideways, the hero picture moves under the buttons, the grids and the footer columns stack.
 
 ## Versioning
