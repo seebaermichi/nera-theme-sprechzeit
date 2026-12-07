@@ -2,6 +2,12 @@
 
 All notable changes to `@nera-static/theme-sprechzeit` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [1.0.1] - 2026-12-07
+
+### Changed
+
+-   README: names `@nera-static/theme-werkbank` and `@nera-static/theme-tresen` next to `@nera-static/theme-business`, the four business themes a site switches between by changing `theme:` alone.
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
