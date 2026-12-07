@@ -1,5 +1,53 @@
-/* @nera-static/theme-sprechzeit: the one stylesheet. Every --theme-* token is read once,
-   with the default of config/theme.yaml as its fallback, into a --sprechzeit-* alias. */
+/*
+ * @nera-static/theme-sprechzeit — "Sprechzeit".
+ *
+ * A quiet waiting room: a near-white page, a sage-grey surface for bands,
+ * a petrol accent, 1.25rem corners and pill buttons. Newsreader, light, for
+ * headings; Figtree for text. Every token is read once as
+ * var(--theme-…, <default>) into a --sprechzeit-* alias, so the page is
+ * styled even without the inline token style element. Selectors use the
+ * theme's public classes and the plugin classes its README lists only;
+ * contact-form__decoy and contact-form__recipient are never styled, they
+ * must stay hidden.
+ *
+ * No animation, no smooth scrolling; transitions only for visitors who have
+ * not asked for reduced motion. The url()s are the shipped fonts, relative
+ * to this file, so they survive base_path.
+ */
+
+/* --- Fonts: Newsreader (@fontsource-variable/newsreader 5.3.0, latin, opsz; OFL,
+       ../fonts/sprechzeit/LICENSE-newsreader.txt) and Figtree
+       (@fontsource-variable/figtree 5.3.0, latin, wght; OFL,
+       ../fonts/sprechzeit/LICENSE-figtree.txt) --- */
+
+@font-face {
+    font-family: 'Newsreader Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('../fonts/sprechzeit/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Newsreader Variable';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('../fonts/sprechzeit/newsreader-latin-opsz-italic.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Figtree Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300 900;
+    src: url('../fonts/sprechzeit/figtree-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- Tokens --------------------------------------------------------------- */
 
 :root {
     --sprechzeit-bg: var(--theme-color-bg, #fafaf8);
@@ -13,12 +61,16 @@
     --sprechzeit-font-body: var(--theme-font-body, 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif);
     --sprechzeit-font-heading: var(--theme-font-heading, 'Newsreader Variable', 'Iowan Old Style', Palatino, Georgia, serif);
     --sprechzeit-font-mono: var(--theme-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
-    --sprechzeit-base: var(--theme-size-base, 1.0625rem);
     --sprechzeit-measure: var(--theme-size-measure, 38rem);
     --sprechzeit-width: var(--theme-size-width, 70rem);
     --sprechzeit-radius: var(--theme-size-radius, 1.25rem);
     --sprechzeit-space: var(--theme-size-space, 1.5rem);
+    --sprechzeit-gutter: clamp(1.25rem, 5vw, 3.5rem);
+    --sprechzeit-hairline: 1px solid var(--sprechzeit-border);
+    --sprechzeit-accent-rule: 1.5px solid var(--sprechzeit-accent);
 }
+
+/* --- Base ----------------------------------------------------------------- */
 
 *,
 *::before,
@@ -26,79 +78,825 @@
     box-sizing: border-box;
 }
 
+html {
+    font-size: var(--theme-size-base, 1.0625rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
     margin: 0;
     background: var(--sprechzeit-bg);
     color: var(--sprechzeit-text);
     font-family: var(--sprechzeit-font-body);
-    font-size: var(--sprechzeit-base);
-    line-height: 1.6;
+    line-height: 1.65;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--sprechzeit-accent);
+    text-underline-offset: 0.18em;
 }
 
 h1,
 h2,
 h3 {
+    margin: 0;
     font-family: var(--sprechzeit-font-heading);
     font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+figure,
+table,
+address {
+    margin: 0;
+}
+
+address {
+    font-style: normal;
 }
 
 code,
-pre {
+kbd,
+pre,
+samp {
     font-family: var(--sprechzeit-font-mono);
 }
 
-a {
-    color: var(--sprechzeit-accent);
-}
-
 :focus-visible {
-    outline: 2px solid var(--sprechzeit-focus);
-    outline-offset: 2px;
+    outline: 3px solid var(--sprechzeit-focus);
+    outline-offset: 3px;
 }
 
 .skip-link {
     position: absolute;
-    left: -9999px;
+    top: 0;
+    left: -999rem;
+    z-index: 10;
+    padding: 0.6rem 1rem;
+    background: var(--sprechzeit-text);
+    color: var(--sprechzeit-bg);
 }
 
 .skip-link:focus {
-    position: static;
-    background: var(--sprechzeit-accent);
-    color: var(--sprechzeit-accent-text);
-    border-radius: var(--sprechzeit-radius);
+    left: 0;
 }
 
-.site-header,
-.site-footer {
-    background: var(--sprechzeit-surface);
-    color: var(--sprechzeit-muted);
+/* An unfilled seam renders an empty wrapper; it takes no room. */
+.hero__media:empty,
+.card__media:empty,
+.contact__form:empty,
+.site-footer__col:empty {
+    display: none;
 }
 
-.site-header {
-    border-bottom: 1px solid var(--sprechzeit-border);
-}
+/* --- Shell ---------------------------------------------------------------- */
 
 .site-header__inner,
-.site-main,
-.site-footer__inner {
-    max-width: var(--sprechzeit-width);
-    margin: 0 auto;
-    padding: var(--sprechzeit-space) 1rem;
-}
-
+.site-footer__inner,
 .site-main > * {
-    max-width: var(--sprechzeit-measure);
+    max-width: var(--sprechzeit-width);
+    margin-inline: auto;
+    padding-inline: var(--sprechzeit-gutter);
 }
 
 .site-header__inner {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    align-items: baseline;
-    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
 }
 
 .site-header__brand {
-    font-weight: 700;
+    margin-right: auto;
+    color: inherit;
+    font-family: var(--sprechzeit-font-heading);
+    font-size: 1.55rem;
     text-decoration: none;
+}
+
+.site-header__nav {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.site-header__nav .nav--list {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.25rem 0;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.site-header__nav .nav__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header__nav .nav__link:hover {
+    color: var(--sprechzeit-accent);
+}
+
+.site-header__nav .nav__link--active,
+.site-header__nav .nav__link--active-path {
+    color: var(--sprechzeit-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.4em;
+}
+
+.lang-switch__list {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.site-main {
+    display: block;
+    padding-bottom: calc(var(--sprechzeit-space) * 4);
+}
+
+/* --- Hero: a light serif headline beside a tall picture -------------------- */
+
+.site-main > .hero {
+    padding-block: calc(var(--sprechzeit-space) * 3) calc(var(--sprechzeit-space) * 4);
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    column-gap: calc(var(--sprechzeit-space) * 4);
+}
+
+.hero__inner > :not(.hero__media) {
+    grid-column: 1;
+}
+
+.hero__title {
+    align-self: end;
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    font-weight: 350;
+    line-height: 1.04;
+}
+
+.hero__text {
+    max-width: 31rem;
+    margin-top: 1.5rem;
+    color: var(--sprechzeit-muted);
+    font-size: 1.2rem;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: start;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+}
+
+/* The picture stands in the second column, across the rows of headline,
+   lead and buttons; the surface block sits offset behind its corner. */
+.hero__media {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+}
+
+/* The picture's column exists only while the seam holds a picture; without
+   one headline, lead and buttons take the whole width. */
+@media (min-width: 48em) {
+    .hero__inner:has(> .hero__media:not(:empty)) {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+}
+
+.hero__image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--sprechzeit-radius);
+    box-shadow: 1.25rem 1.25rem 0 var(--sprechzeit-surface);
+    object-fit: cover;
+}
+
+/* --- Buttons: pills --------------------------------------------------------- */
+
+.button,
+.contact-form__submit {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid var(--sprechzeit-accent);
+    border-radius: 999px;
+    background: var(--sprechzeit-accent);
+    color: var(--sprechzeit-accent-text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button--secondary {
+    background: transparent;
+    color: var(--sprechzeit-accent);
+}
+
+/* --- Facts: a rounded band ------------------------------------------------- */
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem 2rem;
+    max-width: calc(var(--sprechzeit-width) - 2 * var(--sprechzeit-gutter));
+    margin-inline: var(--sprechzeit-gutter);
+    padding: 1.75rem 2rem;
+    border-radius: var(--sprechzeit-radius);
+    background: var(--sprechzeit-surface);
+}
+
+.site-main > .facts {
+    padding-inline: 2rem;
+}
+
+.page__header + .facts {
+    margin-bottom: calc(var(--sprechzeit-space) * 2);
+}
+
+.facts__label {
+    color: var(--sprechzeit-muted);
+    font-size: 0.9rem;
+}
+
+.facts__value {
+    margin: 0.2rem 0 0;
+    font-family: var(--sprechzeit-font-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+/* --- Page header and running text ------------------------------------------- */
+
+.site-main > .page__body,
+.site-main > .cards__title,
+.site-main > .stack-group,
+.site-main > .visit {
+    margin-top: calc(var(--sprechzeit-space) * 4);
+}
+
+.page__header {
+    padding-block: calc(var(--sprechzeit-space) * 3.5) calc(var(--sprechzeit-space) * 2);
+}
+
+.page__title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 350;
+}
+
+.page__lead {
+    max-width: var(--sprechzeit-measure);
+    margin-top: 1rem;
+    color: var(--sprechzeit-muted);
+    font-size: 1.2rem;
+}
+
+.page__body > * + * {
+    margin-top: var(--sprechzeit-space);
+}
+
+.page__body > :where(p, h2, h3, ul, ol, blockquote, table, section) {
+    max-width: var(--sprechzeit-measure);
+}
+
+.page__body h2 {
+    margin-top: calc(var(--sprechzeit-space) * 2.5);
+}
+
+.page__body :where(ul, ol) {
+    padding-left: 1.2rem;
+}
+
+.page__body li + li {
+    margin-top: 0.5rem;
+}
+
+.page__body figure img,
+.page__body > p img {
+    border-radius: var(--sprechzeit-radius);
+}
+
+/* A real sequence gets its numbers, each in a ring of the accent. */
+.page__body ol {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.page__body ol > li {
+    position: relative;
+    padding-left: 3.25rem;
+    counter-increment: step;
+}
+
+.page__body ol > li + li {
+    margin-top: 1.1rem;
+}
+
+.page__body ol > li::before {
+    content: counter(step);
+    position: absolute;
+    top: -0.15rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: var(--sprechzeit-accent-rule);
+    border-radius: 50%;
+    color: var(--sprechzeit-accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.page__body blockquote {
+    padding: 1.5rem 0 0;
+    border-top: var(--sprechzeit-accent-rule);
+    font-family: var(--sprechzeit-font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.35;
+}
+
+.page__body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.page__body :where(th, td) {
+    padding: 0.7rem 1rem 0.7rem 0;
+    border-bottom: var(--sprechzeit-hairline);
+    text-align: left;
+    vertical-align: top;
+}
+
+.page__body :where(th, td):last-child {
+    padding-right: 0;
+}
+
+.page__body th {
+    color: var(--sprechzeit-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* plugin-one-page appends each source as a bare section (§S19.5); Markdown
+   writes no section, so only those are reached. A hairline sets them off. */
+.page__body > section {
+    margin-top: calc(var(--sprechzeit-space) * 3);
+    padding-top: calc(var(--sprechzeit-space) * 1.5);
+    border-top: var(--sprechzeit-hairline);
+}
+
+.page__body > section > * + * {
+    margin-top: var(--sprechzeit-space);
+}
+
+/* The section opens with its empty anchor; the heading after it sits flush. */
+.page__body > section > :first-child,
+.page__body > section > a:empty:first-child + * {
+    margin-top: 0;
+}
+
+.page__body > section > :last-child {
+    margin-bottom: 0;
+}
+
+/* Two pictures in one paragraph stand side by side. */
+.page__body > p:has(> picture + picture) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: none;
+}
+
+.nera-image__caption {
+    margin-top: 0.6rem;
+    color: var(--sprechzeit-muted);
+    font-size: 0.9rem;
+}
+
+/* --- Cards: a quiet index, title left, text right ---------------------------- */
+
+.cards__title {
+    margin-bottom: 1.5rem;
+}
+
+.cards {
+    display: grid;
+    padding-left: var(--sprechzeit-gutter);
+    list-style: none;
+}
+
+.site-main > .cards {
+    max-width: calc(var(--sprechzeit-width) - 2 * var(--sprechzeit-gutter));
+    margin-top: calc(var(--sprechzeit-space) * 2);
+    margin-inline: var(--sprechzeit-gutter);
+    padding: 0;
+}
+
+.cards__title + .cards {
+    margin-top: 0;
+}
+
+.cards:not(.cards--list) .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 0.25rem 2rem;
+    padding: 1.4rem 0;
+    border-top: var(--sprechzeit-hairline);
+}
+
+.cards:not(.cards--list) .card:last-child {
+    border-bottom: var(--sprechzeit-hairline);
+}
+
+.card__title {
+    font-size: 1.6rem;
+}
+
+.card__link {
+    color: inherit;
+}
+
+.card__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card__text {
+    color: var(--sprechzeit-muted);
+}
+
+/* Child-page cards: portraits, three across. */
+.cards--list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--sprechzeit-space) * 2);
+}
+
+.cards--list .card__image {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--sprechzeit-radius);
+}
+
+.cards--list .card__title {
+    margin-top: 1.1rem;
+}
+
+.cards--list .card__link {
+    text-decoration: none;
+}
+
+.cards--list .card__link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+}
+
+.cards--list .card__text {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+}
+
+/* --- Stack group: columns under a thin accent rule --------------------------- */
+
+.stack-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: calc(var(--sprechzeit-space) * 2);
+}
+
+.stack-group__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding-top: 1.1rem;
+    border-top: var(--sprechzeit-accent-rule);
+}
+
+.stack-group__title {
+    margin-bottom: 0.6rem;
+    font-family: var(--sprechzeit-font-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.stack-group__body {
+    color: var(--sprechzeit-muted);
+}
+
+.stack-group__body > * + * {
+    margin-top: 0.75rem;
+}
+
+/* --- Visit: address and opening hours in a rounded band ---------------------- */
+
+.visit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--sprechzeit-space) calc(var(--sprechzeit-space) * 3);
+}
+
+.site-main > .visit {
+    max-width: calc(var(--sprechzeit-width) - 2 * var(--sprechzeit-gutter));
+    margin-inline: var(--sprechzeit-gutter);
+    padding: 2rem;
+    border-radius: var(--sprechzeit-radius);
+    background: var(--sprechzeit-surface);
+}
+
+.visit h2,
+.contact__aside h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+}
+
+.address__line {
+    display: block;
+}
+
+.address__link {
+    color: inherit;
+}
+
+.opening-hours__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 0.35rem;
+}
+
+.opening-hours__time {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.opening-hours__note {
+    margin-top: 0.75rem;
+    color: var(--sprechzeit-muted);
+    font-size: 0.92rem;
+}
+
+/* --- Gallery ----------------------------------------------------------------- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(var(--sprechzeit-space) * 1.25) var(--sprechzeit-space);
+}
+
+.gallery > * {
+    margin: 0;
+}
+
+.gallery > :not(figure),
+.gallery > figure:first-of-type {
+    grid-column: 1 / -1;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.gallery > figure:first-of-type img {
+    aspect-ratio: 16 / 9;
+}
+
+/* --- Contact: the form beside a rounded band ---------------------------------- */
+
+.contact {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: calc(var(--sprechzeit-space) * 3);
+    margin-top: calc(var(--sprechzeit-space) * 2);
+}
+
+.contact__aside {
+    padding: 1.75rem;
+    border-radius: var(--sprechzeit-radius);
+    background: var(--sprechzeit-surface);
+}
+
+.contact__aside h2:not(:first-child) {
+    margin-top: calc(var(--sprechzeit-space) * 1.5);
+}
+
+.contact-form {
+    position: relative;
+    display: grid;
+    gap: 1.1rem;
+}
+
+.contact-form__label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.contact-form__input {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: var(--sprechzeit-hairline);
+    border-radius: 0.6rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.contact-form__input--textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.contact-form__input--checkbox,
+.contact-form__input--radio {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0 0.6rem 0 0;
+    padding: 0;
+    accent-color: var(--sprechzeit-accent);
+    vertical-align: -0.15rem;
+}
+
+.contact-form__label--checkbox,
+.contact-form__label--radio {
+    margin: 0;
+    font-weight: 400;
+}
+
+.contact-form__options {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.contact-form__input--error {
+    border-color: var(--sprechzeit-focus);
+    box-shadow: 0 0 0 1px var(--sprechzeit-focus);
+}
+
+.contact-form__status {
+    color: var(--sprechzeit-focus);
+    font-weight: 600;
+}
+
+.contact-form__status:empty {
+    display: none;
+}
+
+.contact-form__intro,
+.contact-form__consent {
+    color: var(--sprechzeit-muted);
+    font-size: 0.92rem;
+}
+
+.contact-form__submit {
+    justify-self: start;
+}
+
+/* --- Footer: on the surface --------------------------------------------------- */
+
+.site-footer {
+    background: var(--sprechzeit-surface);
+}
+
+.site-footer__inner {
+    padding-block: calc(var(--sprechzeit-space) * 2.5) var(--sprechzeit-space);
+}
+
+.site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--sprechzeit-space) calc(var(--sprechzeit-space) * 3);
+}
+
+.site-footer__heading {
+    margin-bottom: 0.75rem;
+    font-size: 1.3rem;
+}
+
+.site-footer a {
+    color: inherit;
+}
+
+.site-footer .social-media-links__list {
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer .social-media-links__icon:empty {
+    display: none;
+}
+
+.site-footer__legal {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: calc(var(--sprechzeit-space) * 2);
+    font-size: 0.92rem;
+}
+
+.site-footer__copy {
+    margin-top: 0.5rem;
+    color: var(--sprechzeit-muted);
+    font-size: 0.92rem;
+}
+
+/* --- Wide screens: the bands keep to the content width ----------------------- */
+
+@media (min-width: 77rem) {
+    .site-main > .facts,
+    .site-main > .cards,
+    .site-main > .visit {
+        margin-inline: auto;
+    }
+}
+
+/* --- Phones ------------------------------------------------------------------ */
+
+@media (max-width: 47.99em) {
+    .site-header__inner {
+        gap: 0.25rem 1rem;
+    }
+
+    .site-header__nav {
+        width: 100%;
+    }
+
+    .hero__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__media {
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 2.5rem;
+        margin-right: 1.25rem;
+    }
+
+    .hero__image {
+        aspect-ratio: 5 / 4;
+    }
+
+    .page__body > section {
+        margin-top: calc(var(--sprechzeit-space) * 2);
+        padding-top: var(--sprechzeit-space);
+    }
+
+    .facts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cards:not(.cards--list) .card {
+        grid-template-columns: 1fr;
+    }
+
+    .cards--list {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--sprechzeit-space);
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: calc(var(--sprechzeit-space) * 2);
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .button,
+    .contact-form__submit,
+    .site-header__nav .nav__link {
+        transition: background-color 0.15s, color 0.15s;
+    }
 }

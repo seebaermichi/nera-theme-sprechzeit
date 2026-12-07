@@ -18,6 +18,20 @@ export const MARKER = '<!-- fixture: footer-extra override-->'
 
 export const BASE_PATH = '/sub'
 
+// `extra_css` of the overrides variant: one same-origin entry, which the
+// variant provides, then every form that points at another host or is not
+// root-absolute.
+export const EXTRA_CSS = [
+    '/css/site.css',
+    'https://example.org/x.css',
+    '//example.org/y.css',
+    '/\\example.org/z.css',
+    '/\t/example.org/t.css',
+    '/\r/example.org/r.css',
+    '/\n/example.org/n.css',
+    'css/relative.css',
+]
+
 // The address fields of `business` in config/app.yaml (§S3.1).
 const ADDRESS_FIELDS = ['street', 'postal_code', 'city', 'country', 'phone', 'email']
 
@@ -63,13 +77,17 @@ export const FACTS = {
 export const VARIANTS = {
     // The fixture as committed.
     default: null,
-    // Tokens: a changed accent and a site token with `}`. The fixture's own
-    // footer_links stay. JSON is YAML.
+    // Tokens: a changed accent and a site token with `}`; same origin only:
+    // `extra_css` entries pointing at other hosts. The fixture's own
+    // footer_links stay. JSON is YAML, and it writes the tab, CR and LF of
+    // EXTRA_CSS as escapes.
     overrides: (site) => writeFiles(site, {
         'config/theme.yaml': `${JSON.stringify({
             tokens: { color: { accent: OVERRIDE.value, injected: INJECTED.value } },
+            extra_css: EXTRA_CSS,
             footer_links: loadYaml(path.join(SITE, 'config', 'theme.yaml')).footer_links,
         }, null, 4)}\n`,
+        'theme/assets/css/site.css': '.site-main { outline: 0; }\n',
     }),
     // Without plugins: no plugin dependency, no vendor copies, no seam
     // overrides (every seam at the theme's default), and no .neraignore

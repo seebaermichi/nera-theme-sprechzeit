@@ -1,7 +1,9 @@
 // §S7 "Contrast": the ten default pairs of §S20 for Sprechzeit, computed from
 // config/theme.yaml, each reach 4.5:1 (WCAG 2.2 relative luminance) and
-// match the ratios recorded there. The last two pairs are the dark bands,
-// which print bg and surface on text.
+// match the ratios recorded there. The last two pairs are the inverted ones
+// (the skip link prints bg on text). theme.css colours text only with the
+// tokens, so the pairs on the page are these pairs.
+import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { contrast, loadYaml } from '@nera-static/test-utils'
@@ -39,4 +41,18 @@ describe('Contrast', () => {
             expect(Math.abs(ratio - recorded)).toBeLessThan(0.01)
         })
     }
+})
+
+describe('Colours in theme.css', () => {
+    const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'theme.css'), 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '')
+
+    it('sets every text colour from a --sprechzeit-* alias or inherits it', () => {
+        const values = [...css.matchAll(/(?:^|[\s;{])color:\s*([^;]+);/g)].map((m) => m[1])
+        expect(values.length).toBeGreaterThan(15)
+        for (const value of values) expect(value).toMatch(/^(var\(--sprechzeit-[a-z-]+\)|inherit)$/)
+    })
+
+    it('fades no text with opacity, which would leave the computed pairs', () => {
+        expect(css).not.toMatch(/(^|[\s;{])opacity\s*:/)
+    })
 })
