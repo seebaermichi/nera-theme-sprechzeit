@@ -1,6 +1,6 @@
 {
     "name": "@nera-static/theme-sprechzeit",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "A quiet, light business theme for Nera, for practices and consultancies.",
     "type": "module",
     "exports": {
